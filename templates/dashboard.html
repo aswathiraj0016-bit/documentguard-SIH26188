@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - DocumentGuard{% endblock %}
+{% block content %}
+<h1>Screening Dashboard</h1>
+<div class="stats">
+  <div class="stat"><span>Total screened</span><strong>{{ total }}</strong></div>
+  <div class="stat"><span>Needs manual review</span><strong>{{ review }}</strong></div>
+  <div class="stat"><span>No implemented issues</span><strong>{{ clear }}</strong></div>
+</div>
+<section class="card">
+  <div class="section-head"><h2>Recent screenings</h2><a href="{{ url_for('upload') }}">+ New screening</a></div>
+  {% if records %}
+  <div class="table-wrap"><table>
+    <tr><th>ID</th><th>File</th><th>Date</th><th>Status</th><th>Score</th><th></th></tr>
+    {% for r in records %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.original_name }}</td><td>{{ r.created_at }}</td>
+      <td>{{ r.status }}</td><td>{{ r.score }}/100</td>
+      <td><a href="{{ url_for('result', record_id=r.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p>No documents screened yet.</p>{% endif %}
+</section>
+{% endblock %}

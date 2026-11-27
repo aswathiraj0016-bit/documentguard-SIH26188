@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}History - DocumentGuard{% endblock %}
+{% block content %}
+<h1>Screening History</h1>
+<section class="card">
+{% if records %}
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>File</th><th>Date</th><th>Status</th><th>Score</th><th>Report</th></tr>
+{% for r in records %}
+<tr>
+<td>{{ r.id }}</td><td>{{ r.original_name }}</td><td>{{ r.created_at }}</td>
+<td>{{ r.status }}</td><td>{{ r.score }}/100</td>
+<td><a href="{{ url_for('result', record_id=r.id) }}">Open</a></td>
+</tr>
+{% endfor %}
+</table></div>
+{% else %}<p>No screening history yet.</p>{% endif %}
+</section>
+{% endblock %}

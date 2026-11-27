@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Home - DocumentGuard{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">DOCUMENT SCREENING PROTOTYPE</p>
+    <h1>Review identity documents with structured checks.</h1>
+    <p>Extract visible text, validate selected fields, inspect basic image quality and flag results for manual review.</p>
+    <a class="button" href="{{ url_for('upload') }}">Start Screening</a>
+    <a class="button secondary" href="{{ url_for('dashboard') }}">Open Dashboard</a>
+  </div>
+  <div class="hero-panel">
+    <h3>Screening pipeline</h3>
+    <ol>
+      <li>Upload a document image</li>
+      <li>Extract text using OCR</li>
+      <li>Check fields and dates</li>
+      <li>Review image findings</li>
+      <li>Generate a screening report</li>
+    </ol>
+  </div>
+</section>
+<div class="notice"><b>Demo safety:</b> Use only fictional sample documents. This prototype does not authenticate identity documents or prove forgery.</div>
+{% endblock %}

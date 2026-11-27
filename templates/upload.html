@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Upload - DocumentGuard{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Upload a document image</h1>
+  <p>Supported formats: PNG, JPG and JPEG. Maximum size: 5 MB.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <label for="document">Choose fictional sample image</label>
+    <input id="document" name="document" type="file" accept=".png,.jpg,.jpeg" required>
+    <button class="button" type="submit">Start Screening</button>
+  </form>
+  <p class="muted">Do not upload real identity documents or sensitive personal information.</p>
+</section>
+{% endblock %}

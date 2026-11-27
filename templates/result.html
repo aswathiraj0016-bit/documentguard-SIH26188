@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Screening Result - DocumentGuard{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><p class="eyebrow">SCREENING #{{ record.id }}</p><h1>Screening result</h1></div>
+  <a class="button secondary" href="{{ url_for('download_report', record_id=record.id) }}">Download PDF</a>
+</div>
+<div class="stats">
+  <div class="stat"><span>Status</span><strong class="small-value">{{ record.status }}</strong></div>
+  <div class="stat"><span>Review score</span><strong>{{ record.score }}/100</strong></div>
+  <div class="stat"><span>Risk band</span><strong>{{ record.level }}</strong></div>
+</div>
+<section class="card">
+  <h2>Extracted information</h2>
+  <div class="field-grid">
+  {% for key, value in record.fields.items() %}
+    <div class="field"><span>{{ key }}</span><strong>{{ value }}</strong></div>
+  {% endfor %}
+  </div>
+</section>
+<section class="card">
+  <h2>Score breakdown</h2>
+  <p>Document validation: {{ breakdown.validation }} points</p>
+  <p>Image quality: {{ breakdown.image }} points</p>
+  <p>Experimental anomaly check: {{ breakdown.anomaly }} points</p>
+  <p class="muted">The score is a review-priority heuristic, not a probability of forgery.</p>
+</section>
+<section class="card">
+  <h2>Document validation</h2>
+  {% if record.validation %}<ul>{% for item in record.validation %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% else %}<p>No issues detected by the implemented field checks.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Image quality</h2>
+  {% if record.image %}<ul>{% for item in record.image %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% else %}<p>No basic image-quality issues detected.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Experimental visual anomaly screening</h2>
+  {% if record.anomaly %}<ul>{% for item in record.anomaly %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% else %}<p>No unusual regional differences detected by this experimental check.</p>{% endif %}
+  <p class="muted">This heuristic can produce false positives and false negatives. It does not confirm editing or forgery.</p>
+</section>
+<section class="card">
+  <h2>Original OCR text</h2>
+  <pre>{{ record.extracted_text or "No text was extracted." }}</pre>
+</section>
+<div class="notice">
+  <b>Important disclaimer:</b> This academic prototype uses OCR and rule-based checks. It does not verify documents against issuing-authority records, inspect all security features or prove authenticity. A result with no detected issues is not proof that a document is genuine. Use official verification and trained manual review.
+</div>
+{% endblock %}
